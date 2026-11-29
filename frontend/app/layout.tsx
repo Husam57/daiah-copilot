@@ -36,8 +36,14 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t.meta.description,
       locale: locale === "ar" ? "ar_SA" : "en_US",
       alternateLocale: locale === "ar" ? "en_US" : "ar_SA",
+      images: [{ url: "/brand/logo-main.png", width: 759, height: 734, alt: t.meta.siteName }],
     },
-    twitter: { card: "summary", title: t.meta.siteName, description: t.meta.description },
+    twitter: {
+      card: "summary",
+      title: t.meta.siteName,
+      description: t.meta.description,
+      images: ["/brand/logo-main.png"],
+    },
   };
 }
 

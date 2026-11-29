@@ -1,5 +1,6 @@
 import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand";
 import { getI18n } from "@/lib/i18n/server";
 import { LocaleLink } from "./header";
 
@@ -11,7 +12,12 @@ export async function SiteFooter() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 pb-8 pt-14 md:px-8">
         <div className="flex flex-wrap justify-between gap-8">
           <div className="flex max-w-[360px] flex-col gap-2.5">
-            <span className="text-[22px] font-extrabold">{t.meta.siteName}</span>
+            <span className="inline-flex items-center gap-2.5">
+              <span className="grid size-9 shrink-0 place-items-center rounded-[9px] bg-white p-1">
+                <BrandMark className="size-full" />
+              </span>
+              <span className="text-[22px] font-extrabold">{t.meta.siteName}</span>
+            </span>
             <span className="text-[15px] leading-[26px] text-[#D3E6E2]">{t.footer.about}</span>
             <span className="mt-1 inline-flex items-center gap-1.5 text-sm text-[#D3E6E2]">
               <BadgeCheck className="size-4" aria-hidden />

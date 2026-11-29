@@ -1,7 +1,7 @@
 import { BadgeCheck, FolderOpen, Inbox, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookIcon } from "@/components/brand";
+import { BrandMark, MainBrandLogo } from "@/components/brand";
 import { PostCard } from "@/components/site/cards";
 import { HeroAsk } from "@/components/site/hero-ask";
 import { StarPattern, TRACK_ICON, TRUST_ICONS } from "@/components/site/icons";
@@ -48,12 +48,24 @@ export default async function HomePage() {
         <StarPattern className="pointer-events-none absolute -end-[140px] -top-[120px] size-[560px] opacity-[0.04]" />
         <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center gap-14">
           <div className="flex min-w-0 flex-[1_1_500px] flex-col gap-6">
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-primary-100 px-3.5 py-1.5 text-sm font-bold text-primary-700">
-              <ShieldCheck className="size-4" aria-hidden />
-              {t.home.badge}
-            </span>
-            <h1 className="text-[40px] font-extrabold leading-[52px] text-primary-700 md:text-[56px] md:leading-[68px]">{t.home.title}</h1>
-            <p className="max-w-[520px] text-lg leading-8 text-text-secondary md:text-[22px] md:leading-9">{t.home.subtitle}</p>
+            {locale === "ar" ? (
+              <>
+                <h1 className="sr-only">{t.home.title}</h1>
+                <MainBrandLogo
+                  alt={`${t.home.title} — ${t.home.subtitle}`}
+                  className="max-w-[270px] sm:max-w-[320px] md:max-w-[350px]"
+                />
+              </>
+            ) : (
+              <>
+                <span className="inline-flex items-center gap-2 self-start rounded-full bg-primary-100 px-3.5 py-1.5 text-sm font-bold text-primary-700">
+                  <ShieldCheck className="size-4" aria-hidden />
+                  {t.home.badge}
+                </span>
+                <h1 className="text-[40px] font-extrabold leading-[52px] text-primary-700 md:text-[56px] md:leading-[68px]">{t.home.title}</h1>
+                <p className="max-w-[520px] text-lg leading-8 text-text-secondary md:text-[22px] md:leading-9">{t.home.subtitle}</p>
+              </>
+            )}
             <HeroAsk suggestions={suggested} />
             <div className="flex flex-wrap items-center gap-5">
               <Link
@@ -71,8 +83,8 @@ export default async function HomePage() {
             <div className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-lg md:p-7">
               <div className="max-w-[85%] self-start rounded-lg bg-surface-muted px-4 py-3 text-[15px] leading-[26px]">{t.home.illoQuestion}</div>
               <div className="flex max-w-[90%] items-start gap-2.5 self-end">
-                <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] bg-primary-100 text-primary-600">
-                  <BookIcon className="size-4" />
+                <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-approved-border bg-primary-50 p-1">
+                  <BrandMark className="size-full" />
                 </span>
                 <div className="rounded-lg border border-border px-4 py-3 text-[15px] leading-[26px]">{t.home.illoGuidance}</div>
               </div>

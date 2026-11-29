@@ -69,7 +69,7 @@ export default function LoginPage() {
         aria-labelledby="login-title"
       >
         <div className="flex flex-col items-center gap-3 text-center">
-          <BrandMark className="size-[52px] rounded-[14px] [&_svg]:size-[26px]" />
+          <BrandMark className="size-16" />
           <h1 id="login-title" className="text-h2 text-text">
             لوحة تحكم رفيق الداعية
           </h1>

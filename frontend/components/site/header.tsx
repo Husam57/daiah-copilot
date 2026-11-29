@@ -4,7 +4,7 @@ import { Menu, MessageSquare, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
-import { BookIcon } from "@/components/brand";
+import { BrandMark, WideBrandLogo } from "@/components/brand";
 import { useI18n, useSetLocale } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +21,7 @@ function isOn(pathname: string, href: string) {
 
 /** Header لاصق (SiteHeader.dc.html): شفاف أعلى الصفحة ويصبح أبيض بحد عند التمرير. قائمة منبثقة على الجوال. */
 export function SiteHeader() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   // القائمة مفتوحة لمسار محدد فقط: تُغلق تلقائياً عند التنقل
@@ -61,10 +61,14 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3.5 md:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-md text-primary-700" aria-label={`${t.meta.siteName} — ${t.nav.home}`}>
-          <span className="grid size-9 place-items-center rounded-[10px] bg-primary-700 text-white" aria-hidden>
-            <BookIcon className="size-[19px]" />
-          </span>
-          <span className="text-xl font-extrabold">{t.meta.siteName}</span>
+          {locale === "ar" ? (
+            <WideBrandLogo alt={t.meta.siteName} />
+          ) : (
+            <>
+              <BrandMark className="size-9" />
+              <span className="text-xl font-extrabold">{t.meta.siteName}</span>
+            </>
+          )}
         </Link>
 
         <nav aria-label={t.nav.main} className="hidden items-center gap-[26px] text-[15px] lg:flex">

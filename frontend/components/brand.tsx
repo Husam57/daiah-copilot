@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/** أيقونة الكتاب المفتوح (من التصميم المعتمد). */
+/** أيقونة الكتاب المفتوح (مُبقاة للتوافق). */
 export function BookIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -19,22 +20,52 @@ export function BookIcon({ className }: { className?: string }) {
   );
 }
 
-/** علامة المنصة: مربع primary-700 بزاوية 9px وأيقونة كتاب بيضاء. */
+/** علامة المنصة المصغرة (الشعار المفرغ). */
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <span
-      className={cn("grid size-[34px] shrink-0 place-items-center rounded-[9px] bg-primary-700 text-white", className)}
+    <Image
+      src="/brand/logo-mark.png"
+      alt=""
+      width={512}
+      height={512}
       aria-hidden
-    >
-      <BookIcon className="size-[18px]" />
-    </span>
+      className={cn("size-[34px] shrink-0 object-contain", className)}
+    />
+  );
+}
+
+/** الشعار العريض للشريط العلوي (مكان الاسم في الموقع). */
+export function WideBrandLogo({ alt = "رفيق الداعية", className }: { alt?: string; className?: string }) {
+  return (
+    <Image
+      src="/brand/logo-wide.png"
+      alt={alt}
+      width={855}
+      height={279}
+      priority
+      className={cn("h-11 w-auto object-contain sm:h-12", className)}
+    />
+  );
+}
+
+/** الشعار الرئيسي الكبير لقسم البداية. */
+export function MainBrandLogo({ alt = "رفيق الداعية", className }: { alt?: string; className?: string }) {
+  return (
+    <Image
+      src="/brand/logo-main.png"
+      alt={alt}
+      width={759}
+      height={734}
+      priority
+      className={cn("h-auto w-full max-w-[320px] object-contain", className)}
+    />
   );
 }
 
 export function Brand({ subtitle }: { subtitle?: string }) {
   return (
     <span className="flex min-w-0 items-center gap-2.5">
-      <BrandMark />
+      <BrandMark className="size-9" />
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-[17px] font-extrabold leading-6 text-primary-700">رفيق الداعية</span>
         {subtitle && <span className="truncate text-xs text-text-muted">{subtitle}</span>}

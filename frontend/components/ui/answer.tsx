@@ -2,7 +2,7 @@
 
 import { Building2, ExternalLink, Globe, Mail, SearchX, ShieldCheck } from "lucide-react";
 import * as React from "react";
-import { BookIcon } from "@/components/brand";
+import { BrandMark } from "@/components/brand";
 import type { ReferralCenter } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { SafeHtml } from "./safe-html";
@@ -155,11 +155,11 @@ export function ApprovedTextCard({
   );
 }
 
-/** صورة المساعد: مربع primary-100 بأيقونة كتاب. */
+/** صورة المساعد: مربع primary-50 بالشعار المعتمد. */
 export function AssistantAvatar({ className }: { className?: string }) {
   return (
-    <span className={cn("grid size-9 shrink-0 place-items-center rounded-[10px] bg-primary-100 text-primary-600", className)} aria-hidden>
-      <BookIcon className="size-[18px]" />
+    <span className={cn("grid size-9 shrink-0 place-items-center rounded-[10px] border border-approved-border bg-primary-50 p-1", className)} aria-hidden>
+      <BrandMark className="size-full" />
     </span>
   );
 }
