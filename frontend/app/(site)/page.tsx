@@ -53,7 +53,7 @@ export default async function HomePage() {
                 <h1 className="sr-only">{t.home.title}</h1>
                 <MainBrandLogo
                   alt={`${t.home.title} — ${t.home.subtitle}`}
-                  className="max-w-[270px] sm:max-w-[320px] md:max-w-[350px]"
+                  className="mx-auto max-w-[270px] sm:max-w-[320px] md:max-w-[350px]"
                 />
               </>
             ) : (

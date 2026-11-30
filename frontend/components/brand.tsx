@@ -40,10 +40,10 @@ export function WideBrandLogo({ alt = "رفيق الداعية", className }: { 
     <Image
       src="/brand/logo-wide.png"
       alt={alt}
-      width={855}
-      height={279}
+      width={823}
+      height={180}
       priority
-      className={cn("h-11 w-auto object-contain sm:h-12", className)}
+      className={cn("h-10 w-auto object-contain sm:h-11", className)}
     />
   );
 }
